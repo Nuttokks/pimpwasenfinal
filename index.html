@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>PW Essen</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:title" content="PW Essen" />
+  <meta property="og:description" content="Essensbestellung" />
+  <meta property="og:site_name" content="PW Essen" />
+  <meta property="og:url" content="https://nuttokks.github.io/pimpwasenfinal/" />
+  <meta property="og:image" content="https://nuttokks.github.io/pimpwasenfinal/assets/og/preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PW Essen" />
+  <meta name="twitter:description" content="Essensbestellung" />
+  <meta name="twitter:image" content="https://nuttokks.github.io/pimpwasenfinal/assets/og/preview.jpg" />
+
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" title="Zur Startseite (Reset)">
+      <img class="brand__icon" src="assets/icons/icon-96.png" alt="Pimpwasen Essensbestellung" />
+      <div class="brand__text">
+        <div class="brand__title">Pimpwasen Essensbestellung</div>
+        <div class="brand__subtitle">Gönn dir, Brudi! :)</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <label class="search">
+        <span class="search__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" stroke="currentColor" stroke-width="2"/>
+            <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <input id="search" type="search" placeholder="Suchen…" autocomplete="off" />
+      </label>
+
+      <label class="toggle chip">
+        <input id="openToday" type="checkbox" />
+        <span class="chip__text">Heute geöffnet</span>
+        <span class="chip__count" id="countOpenToday">0</span>
+      </label>
+
+      <label class="toggle chip">
+        <input id="openNow" type="checkbox" />
+        <span class="chip__text">Jetzt geöffnet</span>
+        <span class="chip__count" id="countOpenNow">0</span>
+      </label>
+
+      <label class="toggle chip">
+        <input id="hasLunch" type="checkbox" />
+        <span class="chip__text">Mittagstisch</span>
+        <span class="chip__count" id="countHasLunch">0</span>
+      </label>
+
+      <!-- Keep Lieferung + Active-Count together -->
+      <div class="chipgroup" aria-label="Lieferung und aktive Filter">
+        <label class="toggle chip">
+          <input id="deliveryOnly" type="checkbox" />
+          <span class="chip__text">Lieferung</span>
+          <span class="chip__count" id="countDelivery">0</span>
+        </label>
+      </div>
+
+      <label class="select">
+        <span class="select__label">Küche</span>
+        <select id="cuisineFilter" aria-label="Küche filtern">
+          <option value="">Alle</option>
+        </select>
+      </label>
+
+      <label class="select">
+        <span class="select__label">Ort</span>
+        <select id="locationFilter" aria-label="Ort filtern">
+          <option value="">Alle</option>
+        </select>
+      </label>
+
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="grid" class="grid" aria-live="polite"></section>
+  </main>
+
+  <dialog id="modal" class="modal">
+    <form method="dialog" class="modal__sheet">
+      <div class="modal__head">
+        <div>
+          <div id="mTitle" class="modal__title"></div>
+          <div id="mMeta" class="modal__meta"></div>
+        </div>
+        <button class="btn btn--ghost" value="close" aria-label="Schließen">✕</button>
+      </div>
+
+      <div class="modal__body">
+        <div class="pillrow" id="mPills"></div>
+
+        <div class="cards">
+          <div class="card">
+            <div class="card__title">Kontakt</div>
+            <div class="card__content" id="mContact"></div>
+          </div>
+
+          <div class="card" id="lunchCard">
+            <div class="card__title">Mittagstisch</div>
+            <div class="card__content" id="mLunch"></div>
+          </div>
+
+          <div class="card" id="menuCard">
+            <div class="card__title">Speisekarte</div>
+            <div class="card__content" id="mMenu"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal__foot">
+        <button class="btn" value="close">Schließen</button>
+      </div>
+    </form>
+  </dialog>
+
+  <button id="toTop" class="toTop" aria-label="Nach oben">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M12 5l7 7-1.4 1.4L13 8.8V20h-2V8.8L6.4 13.4 5 12l7-7Z" fill="currentColor"/>
+    </svg>
+  </button>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
